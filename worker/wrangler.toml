@@ -1,0 +1,13 @@
+name = "pndjs-amigo-secreto"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pndjs-amigo-secreto"
+database_id = "9e24769b-f63b-4c1d-8a03-ad65e85fca51"
+
+# Fotos de perfil: se piden al worker de pndjs-amigazos (no se puede por workers.dev entre workers)
+[[services]]
+binding = "MIEMBROS"
+service = "pndjs-leaderboard"

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PNDJS-AMIGO-SECRETO</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<style>
+  :root {
+    --fondo: #12091f; --tarjeta: #1e1233; --borde: #3a2760; --texto: #f4ecff; --suave: #b9a7d6;
+    --rojo: #ff4d6d; --verde: #3ddc97; --oro: #ffd166; --discord: #5865f2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--texto);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(circle at 50% -10%, #3b1d63 0%, var(--fondo) 60%) fixed;
+    display: flex; flex-direction: column; align-items: center; padding: 32px 16px 48px; overflow-x: hidden;
+  }
+  #nieve { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  main { position: relative; z-index: 1; width: 100%; max-width: 720px; text-align: center; }
+  h1 { font-size: clamp(28px, 7vw, 48px); margin: 8px 0 4px; letter-spacing: 1px; }
+  h1 span { color: var(--rojo); }
+  .sub { color: var(--suave); margin: 0 0 28px; }
+  .caja {
+    background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 20px;
+    padding: 28px 20px; margin-bottom: 24px; box-shadow: 0 10px 40px #0006;
+  }
+  button, .boton {
+    font: inherit; font-weight: 700; font-size: 17px; border: 0; border-radius: 12px; cursor: pointer;
+    padding: 14px 26px; color: white; background: var(--discord); display: inline-flex; gap: 10px;
+    align-items: center; text-decoration: none; transition: transform .15s, filter .15s;
+  }
+  button:hover { transform: translateY(-2px); filter: brightness(1.1); }
+  button:disabled { opacity: .5; cursor: default; transform: none; }
+  button.rojo { background: var(--rojo); }
+  button.gris { background: #3a2760; font-size: 14px; padding: 10px 18px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 14px; }
+  .p { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 14px; }
+  .p img { width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--borde); background: #000; object-fit: cover; }
+  .p.listo img { border-color: var(--verde); }
+  .p small { color: var(--verde); font-size: 11px; height: 13px; }
+  .yo { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 18px; color: var(--suave); }
+  .yo img { width: 40px; height: 40px; border-radius: 50%; }
+  .ruleta { position: relative; width: 200px; height: 200px; margin: 10px auto 18px; }
+  .ruleta img {
+    width: 200px; height: 200px; border-radius: 50%; object-fit: cover; background: #000;
+    border: 6px solid var(--oro); box-shadow: 0 0 40px #ffd16655;
+  }
+  .ruleta.gira img { border-color: var(--suave); box-shadow: none; }
+  .ruleta.listo img { animation: pop .5s ease-out; }
+  @keyframes pop { 0% { transform: scale(.7); } 70% { transform: scale(1.08); } 100% { transform: scale(1); } }
+  .nombre { font-size: 34px; font-weight: 800; margin: 0; min-height: 42px; }
+  .detalle { color: var(--suave); margin: 4px 0 0; min-height: 22px; }
+  .aviso { color: var(--suave); font-size: 14px; line-height: 1.5; }
+  .error { color: var(--rojo); font-weight: 600; }
+  .oculto { display: none !important; }
+  .secreto { margin-top: 18px; font-size: 13px; color: var(--suave); }
+  .confeti { position: fixed; top: -20px; width: 10px; height: 14px; z-index: 5; pointer-events: none; animation: caer linear forwards; }
+  @keyframes caer { to { transform: translateY(110vh) rotate(720deg); } }
+</style>
+</head>
+<body>
+<canvas id="nieve"></canvas>
+<main>
+  <h1>🎁 PNDJS <span>Amigo Secreto</span></h1>
+  <p class="sub">Inicia sesión con tu Discord y descubre a quién le regalas.</p>
+
+  <!-- Entrar -->
+  <section class="caja" id="entrar">
+    <button id="btnEntrar">
+      <svg width="24" height="24" viewBox="0 0 127 96" fill="white" aria-hidden="true"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>
+      Iniciar sesión con Discord
+    </button>
+    <p class="aviso" style="margin:16px 0 0">Solo pedimos tu usuario de Discord (permiso <b>identify</b>) para saber quién eres.</p>
+    <p class="error" id="error"></p>
+  </section>
+
+  <!-- Sorteo -->
+  <section class="caja oculto" id="sorteo">
+    <div class="yo" id="yo"></div>
+    <p class="aviso" id="titulo">Tu amigo secreto es…</p>
+    <div class="ruleta" id="ruleta"><img id="foto" alt=""></div>
+    <p class="nombre" id="nombre"></p>
+    <p class="detalle" id="detalle"></p>
+    <button class="rojo oculto" id="btnSortear">🎲 ¡Sortear!</button>
+    <p class="secreto">🤫 No se lo digas a nadie. Si vuelves a entrar te saldrá la misma persona.</p>
+    <button class="gris" id="btnSalir">Cerrar sesión</button>
+  </section>
+
+  <!-- Participantes -->
+  <section class="caja">
+    <p class="aviso" style="margin-top:0" id="cuenta">Participantes</p>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<script>
+// ─── Configuración ─────────────────────────────────────────────
+const CLIENT_ID = ''; // ID de la app de Discord (Developer Portal → OAuth2 → Client ID)
+const API = 'https://pndjs-amigo-secreto.pndjsamigazos.workers.dev';
+const REDIRECT = location.hostname.endsWith('github.io')
+  ? 'https://gatoissleep.github.io/PNDJS-AMIGO-SECRETO/'
+  : location.origin + location.pathname;
+// ───────────────────────────────────────────────────────────────
+
+const $ = (id) => document.getElementById(id);
+let participantes = [];
+
+function mostrarError(msg) {
+  $('entrar').classList.remove('oculto');
+  $('sorteo').classList.add('oculto');
+  $('error').textContent = msg;
+}
+
+async function cargarParticipantes() {
+  try {
+    const r = await fetch(`${API}/participantes`);
+    participantes = (await r.json()).participantes;
+  } catch { return; }
+  const listos = participantes.filter((p) => p.sorteo).length;
+  $('cuenta').textContent = `Participantes · ${listos}/${participantes.length} ya sortearon`;
+  $('grid').innerHTML = '';
+  for (const p of participantes) {
+    const d = document.createElement('div');
+    d.className = 'p' + (p.sorteo ? ' listo' : '');
+    d.innerHTML = `<img alt="" loading="lazy"><span></span><small>${p.sorteo ? '✔ sorteó' : ''}</small>`;
+    d.querySelector('img').src = p.avatar;
+    d.querySelector('span').textContent = p.nombre;
+    $('grid').append(d);
+  }
+}
+
+function entrar() {
+  if (!CLIENT_ID) return mostrarError('Falta configurar la app de Discord (CLIENT_ID).');
+  const state = crypto.randomUUID();
+  sessionStorage.setItem('oauth_state', state);
+  const q = new URLSearchParams({
+    client_id: CLIENT_ID, redirect_uri: REDIRECT, response_type: 'token', scope: 'identify', state, prompt: 'none',
+  });
+  location.href = `https://discord.com/oauth2/authorize?${q}`;
+}
+
+function salir() {
+  sessionStorage.removeItem('token');
+  location.replace(REDIRECT);
+}
+
+// Lee el token que Discord deja en la URL después de iniciar sesión
+function tokenDeLaUrl() {
+  if (!location.hash.includes('access_token') && !location.hash.includes('error')) return null;
+  const h = new URLSearchParams(location.hash.slice(1));
+  history.replaceState(null, '', location.pathname);
+  if (h.get('error')) { mostrarError('Cancelaste el inicio de sesión con Discord.'); return null; }
+  if (h.get('state') !== sessionStorage.getItem('oauth_state')) { mostrarError('La sesión no coincide, intenta de nuevo.'); return null; }
+  sessionStorage.removeItem('oauth_state');
+  sessionStorage.setItem('token', h.get('access_token'));
+  return h.get('access_token');
+}
+
+async function pedirSorteo(token) {
+  const r = await fetch(`${API}/sorteo`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token }),
+  });
+  const data = await r.json();
+  if (!r.ok) {
+    if (r.status === 401) sessionStorage.removeItem('token');
+    throw new Error(data.error || 'Algo salió mal');
+  }
+  return data;
+}
+
+function ponerAmigo(a) {
+  $('foto').src = a.avatar;
+  $('nombre').textContent = a.nombre;
+  $('detalle').textContent = a.usuario ? `@${a.usuario}` : '';
+}
+
+function ruleta(yo, amigo) {
+  return new Promise((listo) => {
+    const caras = participantes.filter((p) => p.id !== yo.id);
+    if (!caras.length) return listo();
+    caras.forEach((p) => { new Image().src = p.avatar; });
+    $('ruleta').className = 'ruleta gira';
+    $('detalle').textContent = '';
+    let i = Math.floor(Math.random() * caras.length), espera = 60, total = 0;
+    const paso = () => {
+      const p = caras[i++ % caras.length];
+      $('foto').src = p.avatar; $('nombre').textContent = p.nombre;
+      total += espera; espera *= 1.08;
+      if (total < 4200) setTimeout(paso, espera); else listo();
+    };
+    paso();
+  });
+}
+
+function confeti() {
+  const colores = ['#ff4d6d', '#ffd166', '#3ddc97', '#5865f2', '#ffffff'];
+  for (let i = 0; i < 120; i++) {
+    const c = document.createElement('div');
+    c.className = 'confeti';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.background = colores[i % colores.length];
+    c.style.animationDuration = 2 + Math.random() * 2.5 + 's';
+    c.style.animationDelay = Math.random() * .6 + 's';
+    document.body.append(c);
+    setTimeout(() => c.remove(), 6000);
+  }
+}
+
+async function iniciar() {
+  $('btnEntrar').onclick = entrar;
+  $('btnSalir').onclick = salir;
+  const carga = cargarParticipantes();
+  const token = tokenDeLaUrl() || sessionStorage.getItem('token');
+  if (!token) return;
+
+  $('entrar').classList.add('oculto');
+  $('sorteo').classList.remove('oculto');
+  $('titulo').textContent = 'Cargando…';
+  let data;
+  try { data = await pedirSorteo(token); }
+  catch (e) { return mostrarError(e.message); }
+  await carga;
+
+  const { yo, amigo, nuevo } = data;
+  $('yo').innerHTML = '<img alt=""><span></span>';
+  $('yo').querySelector('img').src = yo.avatar;
+  $('yo').querySelector('span').textContent = `Hola, ${yo.nombre} 👋`;
+
+  if (!nuevo) {
+    $('titulo').textContent = 'Tu amigo secreto es…';
+    ponerAmigo(amigo);
+    $('ruleta').className = 'ruleta listo';
+    return;
+  }
+  // Primer sorteo: ruleta y luego la revelación
+  $('titulo').textContent = '¡Te toca sortear!';
+  $('foto').src = participantes.find((p) => p.id !== yo.id)?.avatar || amigo.avatar;
+  $('nombre').textContent = '?';
+  $('btnSortear').classList.remove('oculto');
+  $('btnSortear').onclick = async () => {
+    $('btnSortear').classList.add('oculto');
+    $('titulo').textContent = 'Sorteando…';
+    await ruleta(yo, amigo);
+    $('titulo').textContent = '🎉 ¡Tu amigo secreto es…';
+    ponerAmigo(amigo);
+    $('ruleta').className = 'ruleta listo';
+    confeti();
+    cargarParticipantes();
+  };
+}
+
+// Nieve de fondo
+(() => {
+  const c = $('nieve'), x = c.getContext('2d');
+  let copos = [];
+  const tam = () => { c.width = innerWidth; c.height = innerHeight; };
+  tam(); addEventListener('resize', tam);
+  for (let i = 0; i < 90; i++) copos.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: Math.random() * 2.5 + .5, v: Math.random() * .6 + .3 });
+  (function dibujar() {
+    x.clearRect(0, 0, c.width, c.height); x.fillStyle = '#ffffffaa';
+    for (const f of copos) {
+      f.y += f.v; f.x += Math.sin(f.y / 40) * .3;
+      if (f.y > c.height) { f.y = -5; f.x = Math.random() * c.width; }
+      x.beginPath(); x.arc(f.x, f.y, f.r, 0, 7); x.fill();
+    }
+    requestAnimationFrame(dibujar);
+  })();
+})();
+
+iniciar();
+</script>
+</body>
+</html>
